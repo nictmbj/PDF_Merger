@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Merger — Combine Multiple PDFs</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>PDF Merger</h1>
+    <p>Upload multiple PDF files, reorder them if needed, and merge into one PDF — 100% in your browser.</p>
+  </header>
+
+  <main class="container">
+    <div id="dropZone" class="drop-zone">
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden />
+      <p class="drop-title">Drop PDF files here</p>
+      <p class="drop-sub">or <button type="button" id="browseBtn" class="link-btn">browse files</button></p>
+    </div>
+
+    <section class="file-section">
+      <div class="section-header">
+        <h2>Selected PDFs (<span id="fileCount">0</span>)</h2>
+        <button type="button" id="clearBtn" class="btn ghost" disabled>Clear All</button>
+      </div>
+      <ul id="fileList" class="file-list">
+        <li class="empty-state">No PDF files added yet.</li>
+      </ul>
+    </section>
+
+    <section class="actions">
+      <div class="filename-row">
+        <label for="outputName">Output file name:</label>
+        <input type="text" id="outputName" value="merged-document.pdf" />
+      </div>
+      <button type="button" id="mergeBtn" class="btn primary" disabled>Merge &amp; Download PDF</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
